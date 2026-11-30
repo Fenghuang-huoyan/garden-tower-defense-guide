@@ -350,7 +350,7 @@ export function TradeCalculator() {
                 target="_blank"
                 rel="sponsored noopener"
                 data-aff-partner="eldorado"
-                data-aff-placement="gtd-trade-calculator"
+                data-aff-placement="gtd_trade_calculator"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[hsl(var(--theme))] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105"
               >
                 <span>Check Listings on Eldorado.gg</span>
