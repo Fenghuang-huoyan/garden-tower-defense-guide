@@ -214,6 +214,8 @@ export function TradeCalculator() {
   const comparison = compareTrades(youTotal, themTotal);
   const eldoradoUrl = monetizationConfig.eldoradoAffiliateUrl.trim();
   const hasEldorado = eldoradoUrl.length > 0;
+  const lootbarUrl = (monetizationConfig.lootbarRobloxUrl || "").trim();
+  const hasLootbar = lootbarUrl.length > 0;
 
   const badgeStyle =
     comparison.band === "WIN"
@@ -325,38 +327,52 @@ export function TradeCalculator() {
         )}
       </div>
 
-      {/* Marketplace / Live Listings Comparison Box */}
+      {/* Marketplace / Discounted Robux & VIP Gamepass Box */}
       <div className="mt-4 rounded-2xl border border-[hsl(var(--theme))]/35 bg-[hsl(var(--theme))]/8 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-1">
             <p className="flex items-center gap-1.5 text-sm font-extrabold">
               <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="text-[hsl(var(--theme))] shrink-0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               <span>
-                {hasEldorado
-                  ? "Looking for Blossom Barrage, Godly Units, or Gamepass Gifts Directly?"
+                {hasEldorado || hasLootbar
+                  ? "Short on Trade Value? Unlock VIP Gifts & Gamepasses with Discounted Robux"
                   : "Cross-Check Live Player Listings Before Confirming High-Tier Trades"}
               </span>
             </p>
             <p className="text-xs text-[hsl(var(--muted))]">
-              {hasEldorado
+              {hasEldorado || hasLootbar
                 ? monetizationConfig.disclosure
                 : "Static value snapshots shift after Saturday 13:00 UTC updates. Compare live community listings alongside tracker scores."}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {hasEldorado ? (
+            {hasLootbar && (
+              <a
+                href={lootbarUrl}
+                target="_blank"
+                rel="sponsored noopener"
+                data-aff-partner="lootbar"
+                data-aff-placement="gtd_trade_calculator"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[hsl(var(--theme))] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105"
+              >
+                <span>Discounted Roblox Gift Cards (LootBar)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {hasEldorado && (
               <a
                 href={eldoradoUrl}
                 target="_blank"
                 rel="sponsored noopener"
                 data-aff-partner="eldorado"
                 data-aff-placement="gtd_trade_calculator"
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[hsl(var(--theme))] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[hsl(var(--theme))] bg-[hsl(var(--card))] px-4 py-2 text-xs font-extrabold text-[hsl(var(--theme))] shadow-xs transition hover:brightness-105"
               >
-                <span>Check Listings on Eldorado.gg</span>
+                <span>Check Units on Eldorado.gg</span>
                 <span aria-hidden="true">↗</span>
               </a>
-            ) : (
+            )}
+            {!hasLootbar && !hasEldorado && (
               <a
                 href="/values/garden-tower-defense-value-list"
                 className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[hsl(var(--theme))] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:brightness-105"
