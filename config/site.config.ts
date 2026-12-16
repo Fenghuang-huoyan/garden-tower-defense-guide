@@ -122,10 +122,48 @@ export const site = {
     eyebrow: "Start Here",
     title: "Your Garden Tower Defense Journey",
     cards: [
-      { number: "1", title: "Beginner Guide", description: "Controls, your first units and your first hour.", href: "/guide/garden-tower-defense-beginner-guide", image: IMG.sunflowers },
-      { number: "2", title: "Active Codes", description: "Working codes with rewards and redemption steps.", href: "/codes/garden-tower-defense-codes", image: IMG.tower },
-      { number: "3", title: "Tier List", description: "Every unit ranked, with the evidence behind each ranking.", href: "/tier-list/garden-tower-defense-tier-list", image: IMG.pepper },
-      { number: "4", title: "Value List", description: "Dated community value scores, with source and limitations.", href: "/values/garden-tower-defense-value-list", image: IMG.sunflowers },
+      {
+        number: "1",
+        title: "Beginner Guide",
+        description: "Controls, your first units and your first hour.",
+        href: "/guide/garden-tower-defense-beginner-guide",
+        image: IMG.sunflowers,
+        subLinks: [
+          { label: "Best Money Farm", href: "/money-farm/garden-tower-defense-best-money-farm" },
+          { label: "All Crates Guide", href: "/crates/garden-tower-defense-all-crates" },
+        ],
+      },
+      {
+        number: "2",
+        title: "Active Codes",
+        description: "Working codes with rewards and redemption steps.",
+        href: "/codes/garden-tower-defense-codes",
+        image: IMG.tower,
+        subLinks: [
+          { label: "All Crates & Drops", href: "/crates/garden-tower-defense-all-crates" },
+        ],
+      },
+      {
+        number: "3",
+        title: "Tier List",
+        description: "Every unit ranked, with the evidence behind each ranking.",
+        href: "/tier-list/garden-tower-defense-tier-list",
+        image: IMG.pepper,
+        subLinks: [
+          { label: "All Units Database", href: "/units/garden-tower-defense-all-units" },
+        ],
+      },
+      {
+        number: "4",
+        title: "Value List",
+        description: "Dated community value scores, with source and limitations.",
+        href: "/values/garden-tower-defense-value-list",
+        image: IMG.sunflowers,
+        subLinks: [
+          { label: "Trading Values Guide", href: "/trading/garden-tower-defense-trading-values" },
+          { label: "WFL Trade Calculator", href: "/calculator/garden-tower-defense-value-calculator" },
+        ],
+      },
     ] as StartCard[],
   },
 
